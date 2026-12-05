@@ -28,7 +28,8 @@
     voci.forEach(function (v) {
       if (v.isIntersecting) { v.target.classList.add('visibile'); osservatore.unobserve(v.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  // threshold 0: con 0.12 un blocco più alto di ~8 schermi (Termini) non diventava mai visibile.
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   elementi.forEach(function (el) { osservatore.observe(el); });
 })();
 
