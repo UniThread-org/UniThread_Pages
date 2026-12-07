@@ -268,7 +268,9 @@
           return fine();
         }
         if (s === 'FAILED') { passi(lista, 2, true); $('stato-nota').textContent = 'TikTok could not process the video: ' + (d.data.fail_reason || 'unknown reason') + '.'; return fine(); }
-        if (n >= 40) { $('stato-nota').textContent = 'Still processing. You can close this page: TikTok will finish on its own.'; return fine(); }
+        if (d.error && d.error.code && d.error.code !== 'ok') { passi(lista, 2, true); $('stato-nota').textContent = 'TikTok status error: ' + (d.error.message || d.error.code) + '.'; return fine(); }
+        if (s) $('stato-nota').textContent = 'TikTok status: ' + s + (d.data.uploaded_bytes ? ' (' + Math.round(d.data.uploaded_bytes / 1024) + ' KB received)' : '') + '. Processing may take a few minutes.';
+        if (n >= 40) { $('stato-nota').textContent = 'TikTok did not finish in time (last status: ' + (s || 'unknown') + '). Check the TikTok app before trying again.'; return fine(); }
         controllaStato(pid, lista, n + 1);
       }).catch(function () { controllaStato(pid, lista, n + 1); });
     }, n === 0 ? 3000 : 6000);
