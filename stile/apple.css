@@ -200,7 +200,8 @@ a.scheda { min-height: 300px; }
 #perche .scheda:not(:nth-child(-n+3)) .k { display: none; }
 #perche .scheda:not(:nth-child(-n+3)) p { margin-top: 4px; font-size: 14.5px; }
 @media (max-width: 760px) {
-  #perche .scheda, #perche .scheda:nth-child(-n+3) { grid-column: span 12; }
-  #perche .scheda:not(:nth-child(-n+3)) { grid-column: span 6; }
+  #perche .scaffale { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  #perche .scheda, #perche .scheda:nth-child(-n+3) { grid-column: span 2; }
+  #perche .scheda:not(:nth-child(-n+3)) { grid-column: span 1; }
 }
 .scr-tab { -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); background: rgba(255,255,255,0.82); }
