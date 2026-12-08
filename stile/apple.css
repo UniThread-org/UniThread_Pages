@@ -144,3 +144,64 @@ a.scheda > p { margin-bottom: 22px; }
 @media (max-width: 960px) { .passi4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .passi4 { grid-template-columns: 1fr; } }
 .link-centro { text-align: center; margin-top: 36px; }
+
+/* Icone SVG (stile Ionicons, come nell'app) al posto delle emoji */
+.ico { fill: currentColor; width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex: none; }
+.icona i .ico { width: 30px; height: 30px; }
+.hero .pill i { color: var(--primary); }
+.hero .pill i .ico { width: 13px; height: 13px; }
+.fluttua .ic .ico { width: 19px; height: 19px; }
+.emoji-grande .ico { width: 76px; height: 76px; color: #fff; filter: none; }
+.scheda:not(.blu) .emoji-grande .ico { color: var(--c, var(--primary)); }
+h3 .ico.titolo { color: var(--primary); width: .95em; height: .95em; margin-right: .35em; vertical-align: -0.12em; }
+.germoglio .ico { width: 54px; height: 54px; color: var(--verde, #2E7D32); }
+.strada span .ico { width: 30px; height: 30px; color: var(--verde, #2E7D32); }
+.scudo .ico { width: 15px; height: 15px; }
+.stato-ok .ico { width: 1.05em; height: 1.05em; vertical-align: -0.18em; }
+.festa .cerchio .ico { width: 44px; height: 44px; }
+.toast .ic .ico, .esito .ico { width: 18px; height: 18px; }
+@media (max-width: 760px) { .icona i .ico { width: 26px; height: 26px; } }
+
+/* ---------- Sito più sobrio (dicembre 2026) ---------- */
+/* Telefono: iPhone con cornice in titanio chiaro, bordo nero sottile, tasti laterali. Niente alone blu. */
+.phone { position: relative; background: #000; border-radius: 52px; padding: 9px;
+  box-shadow: 0 0 0 1.5px #D5D8DD, 0 0 0 3.5px #EEF0F2, 0 0 0 4.5px #B9BEC5,
+              0 30px 60px -24px rgba(16,24,40,0.28), 0 14px 28px -14px rgba(16,24,40,0.16); }
+.palco .phone { position: absolute; }
+.phone::before, .phone::after { content: ""; position: absolute; width: 3px; background: linear-gradient(90deg, #AEB3BA, #DADDE1); }
+.phone::before { left: -7.5px; top: 118px; height: 26px; border-radius: 2px 0 0 2px; box-shadow: 0 50px 0 0 #C4C8CE, 0 50px 0 0 #C4C8CE; }
+.phone::after { right: -7.5px; top: 168px; height: 84px; border-radius: 0 2px 2px 0; background: linear-gradient(270deg, #AEB3BA, #DADDE1); }
+.screen { border-radius: 43px; }
+.screen::before { background: #000; width: 88px; height: 25px; margin-left: -44px; top: 11px; }
+.hero { background: var(--bg); }
+
+/* Barra delle schede nel telefono: icone vere come nell'app */
+.scr-tab { justify-content: space-around; }
+.scr-tab i { width: auto; height: auto; background: none; border-radius: 0; opacity: 1; color: #8E8E93; display: grid; place-items: center; }
+.scr-tab i .ico { width: 24px; height: 24px; }
+.scr-tab i.on { background: none; color: var(--primary); }
+
+/* Schede "Scopri": niente riquadro illustrato dentro la scheda, solo un'icona sobria */
+a.scheda { min-height: 300px; }
+.scheda-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; background: var(--tinta-blu); color: var(--c, var(--primary)); }
+.scheda-ic .ico { width: 24px; height: 24px; }
+.scheda.blu .scheda-ic { background: rgba(255,255,255,0.16); color: #fff; }
+.scheda:hover { transform: none; }
+.scheda:hover .piu { transform: none; }
+@media (max-width: 600px) { a.scheda { min-height: 260px; } }
+
+/* "Perché UniThread": colonne di testo e numeri, senza riquadri */
+#perche .frecce { display: none; }
+#perche .scaffale { display: grid; grid-template-columns: repeat(12, 1fr); gap: 36px 40px; overflow: visible; padding: 8px 0 0; margin: 0 auto; max-width: 1040px; width: calc(100% - 40px); }
+#perche .scheda { width: auto; min-height: 0; background: none; box-shadow: none; border-radius: 0; padding: 20px 0 0; border-top: 1px solid var(--divider); grid-column: span 3; }
+#perche .scheda:nth-child(-n+3) { grid-column: span 4; }
+#perche .scheda:nth-child(-n+3) h3 { font-size: 21px; }
+#perche .scheda .numero-grande { order: -1; margin: 6px 0 2px; font-size: 44px; }
+#perche .scheda:not(:nth-child(-n+3)) .k { display: none; }
+#perche .scheda:not(:nth-child(-n+3)) p { margin-top: 4px; font-size: 14.5px; }
+@media (max-width: 760px) {
+  #perche .scaffale { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  #perche .scheda, #perche .scheda:nth-child(-n+3) { grid-column: span 2; }
+  #perche .scheda:not(:nth-child(-n+3)) { grid-column: span 1; }
+}
+.scr-tab { -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); background: rgba(255,255,255,0.82); }

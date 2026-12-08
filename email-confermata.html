@@ -19,6 +19,7 @@
       padding: 24px;
     }
     .card { max-width: 340px; }
+    .icona svg { width: 38px; height: 38px; }
     .icona {
       width: 72px; height: 72px; background: #E8F5E9; border-radius: 20px;
       display: flex; align-items: center; justify-content: center;
@@ -35,7 +36,7 @@
 </head>
 <body>
   <div class="card">
-    <div class="icona" id="icona">✅</div>
+    <div class="icona" id="icona" style="color:#2E7D32"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M352 176L217.6 336 160 272"/></svg></div>
     <h1 id="titolo">Email confermata!</h1>
     <p id="testo">Il tuo account è attivo. Stiamo per riportarti dentro UniThread. Se non succede automaticamente, tocca il pulsante qui sotto.</p>
     <a class="btn" href="unibooks://">Apri UniThread</a>
@@ -49,7 +50,8 @@
       history.replaceState(null, "", window.location.pathname);
     }
     if (parametri.get("error") || parametri.get("error_code")) {
-      document.getElementById("icona").textContent = "⚠️";
+      document.getElementById("icona").innerHTML = "<svg class=\"ico\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 512 512\"><path d=\"M85.57 446.25h340.86a32 32 0 0028.17-47.17L284.18 82.58c-12.09-22.44-44.27-22.44-56.36 0L57.4 399.08a32 32 0 0028.17 47.17z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M250.26 195.39l5.74 122 5.73-121.95a5.74 5.74 0 00-5.79-6h0a5.74 5.74 0 00-5.68 5.95z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M256 397.25a20 20 0 1120-20 20 20 0 01-20 20z\"/></svg>";
+      document.getElementById("icona").style.color = "#C62828";
       document.getElementById("icona").className = "icona errore";
       document.getElementById("titolo").textContent = "Link non più valido";
       document.getElementById("testo").textContent =
