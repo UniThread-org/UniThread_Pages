@@ -144,3 +144,20 @@ a.scheda > p { margin-bottom: 22px; }
 @media (max-width: 960px) { .passi4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .passi4 { grid-template-columns: 1fr; } }
 .link-centro { text-align: center; margin-top: 36px; }
+
+/* Icone SVG (stile Ionicons, come nell'app) al posto delle emoji */
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex: none; }
+.icona i .ico { width: 30px; height: 30px; }
+.hero .pill i { color: var(--primary); }
+.hero .pill i .ico { width: 13px; height: 13px; }
+.fluttua .ic .ico { width: 19px; height: 19px; }
+.emoji-grande .ico { width: 76px; height: 76px; color: #fff; filter: none; }
+.scheda:not(.blu) .emoji-grande .ico { color: var(--c, var(--primary)); }
+h3 .ico.titolo { color: var(--primary); width: .95em; height: .95em; margin-right: .35em; vertical-align: -0.12em; }
+.germoglio .ico { width: 54px; height: 54px; color: var(--verde, #2E7D32); }
+.strada span .ico { width: 30px; height: 30px; color: var(--verde, #2E7D32); }
+.scudo .ico { width: 15px; height: 15px; }
+.stato-ok .ico { width: 1.05em; height: 1.05em; vertical-align: -0.18em; }
+.festa .cerchio .ico { width: 44px; height: 44px; }
+.toast .ic .ico, .esito .ico { width: 18px; height: 18px; }
+@media (max-width: 760px) { .icona i .ico { width: 26px; height: 26px; } }
