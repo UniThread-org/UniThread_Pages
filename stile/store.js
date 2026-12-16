@@ -7,7 +7,7 @@ var UNITHREAD_STORE = {
   android: 'https://play.google.com/store/apps/details?id=org.unibooks.app',
   // Provider token di App Store Connect (App Analytics → Campagne → "Genera un link": è il numero dopo pt=).
   // Vuoto = Apple ignora la campagna (ct). Non è un segreto.
-  appleProviderToken: ''
+  appleProviderToken: '129184126'
 };
 
 /* Da dove arriva chi scarica: ?da=instagram (bio, post), ?da=volantino, ecc.
